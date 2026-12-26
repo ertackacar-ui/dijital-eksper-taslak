@@ -7,6 +7,6 @@ self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) =>
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !DOSYALAR.some((d) => new URL(d, self.registration.scope).pathname === u.pathname)) return;
-  // network first, so a new version shows at once; the kept copy only when there is no connection
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true, cacheName: KUTU })));
+  // network first and past the browser's own 10-minute copy, so a new version shows at once; the kept copy only when there is no connection
+  e.respondWith(fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).catch(() => caches.match(e.request, { ignoreSearch: true, cacheName: KUTU })));
 });

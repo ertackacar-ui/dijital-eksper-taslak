@@ -1,5 +1,5 @@
 // Keeps the program's own files on the device so it opens without internet. Only these files are kept, never file data.
-const SURUM = "31dbdab2d1";
+const SURUM = "1481557b99";
 const KUTU = "eksper-" + SURUM;
 const DOSYALAR = ["panel.html", "manifest.webmanifest", "fonts/google-sans.css", "fonts/GoogleSans-Regular.ttf", "fonts/GoogleSans-Medium.ttf", "fonts/GoogleSans-Bold.ttf", "ikon/icon-192-navy.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(KUTU).then((c) => c.addAll(DOSYALAR.map((d) => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())); });
